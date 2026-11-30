@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exercices du chapitre 6 – Les opérations</title>
+<link rel="stylesheet" href="../../../styles.css">
+<style>
+/* --- Règles mathématiques reprises de MathsIORI/styles.css --- */
+.frac, .fraction {
+    display: inline-block;
+    margin-left: .1em;
+    margin-right: .1em;
+    vertical-align: middle;
+    text-align: center;
+    
+}
+.frac > .num, 
+.frac > .numerateur, 
+.fraction > .numerateur,
+.numerateur {
+    display: block;
+    padding: 0 .1em;
+    border-bottom: 1px solid black;
+    padding-bottom: 2px;
+}
+.frac > .den, 
+.frac > .denominateur,
+.fraction > .denominateur,
+.denominateur {
+    display: block;
+    padding: 0 .1em;
+    padding-top: 2px;
+}
+.frac > .fracbar {
+    display: block;
+    height: 0;
+    margin: 0;
+    border: 0;
+    border-bottom: .1em solid;
+    overflow: hidden;
+}
+.sqrt {
+    position: relative;
+    display: inline-block;
+    border-top: 2px solid black;
+    margin-left: .7em;
+    padding-left: .2em;
+    padding-right: .1em;
+}
+.sqrt:before {
+    content: " ";
+    position: absolute;
+    display: inline-block;
+    left: -.65em;
+    height: 56%;
+    width: .6em;
+    border-right: 2px solid black;
+    border-bottom: 2.5px solid black;
+    transform-origin: top right;
+    transform: rotate(55deg) skew(50deg);
+}
+.sqrt.red {
+    border-top-color: red;
+    color: red;
+}
+.sqrt.red:before {
+    border-right-color: red;
+    border-bottom-color: red;
+}
+.angle { position: relative; display: inline-block; line-height: 1; }
+.angle::before, .angle::after {
+    content: ''; position: absolute; top: -0.16em; width: 52%; height: 0.065em;
+    font-size: 1em; font-weight: normal; background: currentColor; border-radius: 0.04em;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.angle::before { left: 0; right: auto; transform-origin: 0 50%; transform: rotate(-11deg); }
+.angle::after { right: 0; left: auto; transform-origin: 100% 50%; transform: rotate(11deg); }
+.couleur-speciale {
+    color: red;
+    position: relative;
+    display: inline-block;
+    text-decoration: line-through;
+}
+.fraction-rectangle {
+    display: inline-flex;
+    border: 2px solid #333;
+    height: 60px;
+    margin: 10px 5px;
+    vertical-align: middle;
+}
+.fraction-rectangle.large {
+    height: 80px;
+}
+.fraction-part {
+    flex: 1;
+    border-right: 1px solid #333;
+    min-width: 40px;
+}
+.fraction-part:last-child {
+    border-right: none;
+}
+.fraction-part.colored {
+    background-color: #4a90e2;
+}
+.fraction-part.orange {
+    background-color: #ff8c42;
+}
+.fraction-part.green {
+    background-color: #6fdc6f;
+}
+.fraction-part.red {
+    background-color: #e24a4a;
+}
+.fraction-visual {
+    text-align: center;
+    margin: 20px 0;
+}
+/* --- Styles propres à la feuille --- */
+.slide h2 { color: #2E75B5; border-bottom: 2px solid #2E75B5; padding-bottom: 3px; margin: 14px 0 8px; font-size: 1.2em; }
+.slide h3 { color:#2E75B5; margin: 18px 0 4px; font-size: 1.1em; text-transform: uppercase; letter-spacing: .5px; }
+.slide .poser { display: grid; gap: 8px; margin: 6px 0; }
+.slide .poser > div { border: 1px solid #9bb7d4; border-radius: 4px; padding: 3px 6px; min-height: 32mm;
+       background-image: linear-gradient(#dde6ef 1px, transparent 1px), linear-gradient(90deg, #dde6ef 1px, transparent 1px);
+       background-size: 5mm 5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide .liste { display:grid; gap:4px 16px; margin:6px 0 6px 20px; }
+.slide .liste.c3 { grid-template-columns: repeat(3, 1fr); }
+.slide .liste.c4 { grid-template-columns: repeat(4, 1fr); }
+.slide .poser.c3 { grid-template-columns: repeat(3, 1fr); }
+.slide .poser.c4 { grid-template-columns: repeat(4, 1fr); }
+.slide .poser > div b { background:#fff; padding: 0 3px; }
+.slide .lignes { border-bottom: 1px dotted #888; height: 7.5mm; }
+.slide .pb { display:inline; color:#2E75B5; font-size:1em; margin:0; }
+.slide .rep { color: #c0392b; font-weight: bold; }
+.slide .poser .rep { white-space: nowrap; }
+.slide .etape { margin: 2px 0 2px 20px; }
+.slide p { margin: 6px 0; }
+.slide h2 { color: #2E75B5; border-bottom: 2px solid #2E75B5; padding-bottom: 3px; margin: 14px 0 8px; font-size: 1.2em; }
+.slide h3 { color:#2E75B5; margin: 18px 0 4px; font-size: 1.1em; text-transform: uppercase; letter-spacing: .5px; }
+.slide .poser { display: grid; gap: 8px; margin: 6px 0; }
+.slide .poser > div { border: 1px solid #9bb7d4; border-radius: 4px; padding: 3px 6px; min-height: 32mm;
+       background-image: linear-gradient(#dde6ef 1px, transparent 1px), linear-gradient(90deg, #dde6ef 1px, transparent 1px);
+       background-size: 5mm 5mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.slide .liste { display:grid; gap:4px 16px; margin:6px 0 6px 20px; }
+.slide .liste.c3 { grid-template-columns: repeat(3, 1fr); }
+.slide .liste.c4 { grid-template-columns: repeat(4, 1fr); }
+.slide .poser.c3 { grid-template-columns: repeat(3, 1fr); }
+.slide .poser.c4 { grid-template-columns: repeat(4, 1fr); }
+.slide .poser > div b { background:#fff; padding: 0 3px; }
+.slide .lignes { border-bottom: 1px dotted #888; height: 7.5mm; }
+.slide .rep { color: #c0392b; font-weight: bold; }
+.slide .poser .rep { white-space: nowrap; }
+.slide .etape { margin: 2px 0 2px 20px; }
+.slide p { margin: 6px 0; }
+/* --- Présentation des exercices --- */
+/* pas d'effet de soulèvement au survol : il faisait trembler le menu des exercices */
+button:hover { transform: none !important; }
+.container { width: 100%; height: 100vh; border-radius: 0; }
+.content { padding: 12px 30px 16px; }
+.controls { padding: 4px 10px; gap: 10px; }
+.controls-left, .controls-right { gap: 6px; }
+.controls button { padding: 4px 12px; font-size: .85em; border-radius: 7px; }
+.controls #styloBar.integre button { width: 26px; height: 26px; font-size: 14px; padding: 0; border-radius: 6px; }
+.controls #styloBar.integre .pastille { width: 14px; height: 14px; }
+.controls #styloBar.integre .trait { width: 16px; }
+.controls #styloBar.integre hr { height: 18px; }
+.slide { text-align: left; font-size: 1.05em; }
+.slide.titre-feuille { text-align: center; }
+.slide.titre-feuille h1 { font-size: 2.2em; margin: 30px 0 10px; }
+.slide h2 { font-size: 1.25em; text-decoration: none; color: #c2185b; border-bottom: 3px solid #eba8cc; padding-bottom: 6px; margin: 0 0 14px; text-align: left; }
+.enonce, .enonce *, .correction-box, .correction-box * { color: #111; }
+.enonce .faux, .correction-box .faux { color: #c0392b; } .enonce .vrai, .correction-box .vrai { color: #1e8449; }
+.correction-box .correction-titre { color: #2e7d32; }
+.enonce { font-size: .82em; cursor: zoom-in; transition: font-size .2s; }
+.enonce.grand { font-size: 1.3em; cursor: zoom-out; }
+.enonce .fig svg { width: 300px; }
+.enonce.grand .fig svg { width: 560px; }
+.fig svg { width: 420px; max-width: 100%; height: auto; }
+.enonce img, .correction-box img { max-width: 100%; }
+.enonce { background: #ffe6f0; border-left: 6px solid #eba8cc; padding: 10px 16px; border-radius: 8px; }
+.zone-ecriture { min-height: 300px; margin-top: 12px; border: 2px dashed #ddd; border-radius: 8px; position: relative; }
+.zone-ecriture::before { content: 'Zone de correction'; position: absolute; top: 6px; right: 12px; color: #bbb; font-size: .8em; }
+.correction-box { scroll-margin-top: 12px; font-size: 40px; background: #e8f5e9; border-left: 6px solid #43a047; padding: 14px 20px; border-radius: 8px; margin-top: 18px; }
+.correction-box[hidden] { display: none; }
+.correction-titre { font-weight: bold; color: #2e7d32; margin-bottom: 6px; }
+.correction-box { overflow-x: auto; }
+.correction-box table { font-size: .6em; }
+.correction-box svg.croquis { width: 320px; height: auto; }
+.correction-box svg, .correction-box img { max-width: 100%; height: auto; }
+.enonce p, .correction-box p { margin: 6px 0; }
+#captMsg { position: fixed; left: 50%; bottom: 60px; transform: translateX(-50%); background: #2c3e50; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 15px; z-index: 4000; opacity: 0; transition: opacity .3s; pointer-events: none; }
+#captMsg.vu { opacity: 1; }
+#captRecadre { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 3500; display: none; flex-direction: column; align-items: center; justify-content: flex-start; gap: 10px; padding-top: 8px; }
+#captRecadre.ouvert { display: flex; }
+#captRecadre .barre { color: #fff; font-size: 16px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+#captRecadre .barre button { font-size: 15px; padding: 6px 14px; }
+#captRecadre .zone { position: relative; overflow: hidden; touch-action: none; cursor: crosshair; user-select: none; background: #fff; }
+#captRecadre .zone img { display: block; width: 100%; height: 100%; pointer-events: none; -webkit-user-drag: none; }
+#captRecadre .sel { position: absolute; border: 3px solid #f1c40f; box-shadow: 0 0 0 9999px rgba(0,0,0,.45); display: none; cursor: move; }
+#captRecadre .sel i { position: absolute; width: 18px; height: 18px; background: #f1c40f; border: 2px solid #fff; border-radius: 50%; }
+#captRecadre .sel i[data-coin="hg"] { left: -11px; top: -11px; cursor: nwse-resize; }
+#captRecadre .sel i[data-coin="hd"] { right: -11px; top: -11px; cursor: nesw-resize; }
+#captRecadre .sel i[data-coin="bg"] { left: -11px; bottom: -11px; cursor: nesw-resize; }
+#captRecadre .sel i[data-coin="bd"] { right: -11px; bottom: -11px; cursor: nwse-resize; }
+.capture .enonce { background: #fff; border-left-color: #8e44ad; text-align: center; }
+.capture-img { display: block; width: 60%; max-width: 100%; margin: 0 auto; }
+#captMsg button { margin-left: 12px; font-size: 14px; padding: 3px 10px; }
+#captMsg.vu { pointer-events: auto; }
+.capture .enonce.grand .capture-img { width: 100%; }
+.capt-suppr { float: right; font-size: .55em; padding: 4px 10px; background: #e74c3c; color: #fff; border: none; border-radius: 6px; cursor: pointer; }
+.liste-ex { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 30px; }
+.liste-ex button, #menuEx button { font-size: 1em; }
+#btnCorr.ouvert { background: #43a047; }
+#menuEx { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 3000; }
+#menuEx.ouvert { display: flex; }
+.aide-box { background: #fff8e1; border-left: 6px solid #f9a825; padding: 10px 16px; border-radius: 8px; font-size: .95em; color: #111; }
+.aide-box[hidden] { display: none; }
+.aide-box .fig svg, .aide-box .duo > .fig svg { width: 300px; }
+.aide-box .etape .num { display: inline-block !important; width: auto !important; }
+.aide-box .mini .fig svg { width: 200px; }
+.aide-box .exercice { border: none !important; padding: 0 !important; margin: 0 !important; }
+#btnAide.ouvert, #btnCorr.ouvert { box-shadow: inset 0 0 0 2px #fff; }
+#propChap { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: none; align-items: center; justify-content: center; z-index: 3000; }
+#propChap.ouvert { display: flex; }
+#propChap .boite { background: #fff; border-radius: 14px; padding: 22px 30px; max-width: 92vw; max-height: 88vh; overflow: auto; font-size: 30px; line-height: 1.45; color: #111; border-left: 8px solid #2471a3; }
+#propChap .boite h2 { margin: 0 0 12px; color: #2471a3; font-size: 1.1em; }
+#propChap .boite p { margin: 8px 0; }
+#propChap .fermer { display: block; margin: 14px auto 0; font-size: 18px; }
+#menuEx .boite { background: #fff; border-radius: 14px; padding: 20px 26px; display: flex; flex-direction: column; gap: 10px; min-width: 320px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="content">
+    <div class="slide titre-feuille active">
+      <h1>Exercices du chapitre 6 – Les opérations</h1>
+      <div class="liste-ex"><button onclick="allerA(1)">Exercice 1</button><button onclick="allerA(2)">Exercice 2</button><button onclick="allerA(3)">Exercice 3</button><button onclick="allerA(4)">Exercice 4</button><button onclick="allerA(5)">Exercice 5</button><button onclick="allerA(6)">Exercice 6.</button><button onclick="allerA(7)">Exercice 7.</button><button onclick="allerA(8)">Exercice 8.</button><button onclick="allerA(9)">Exercice 9.</button><button onclick="allerA(10)">Exercice 10.</button><button onclick="allerA(11)">Exercice 11.</button><button onclick="allerA(12)">Exercice 12.</button><button onclick="allerA(13)">Exercice 13.</button></div>
+    </div>
+<div class="slide" data-titre="Exercice 1">
+<h2>Exercice 1</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><p>Pose et effectue les additions.</p>
+<div class="liste c3"><div><b>a.</b> 345,8 + 67,25</div><div><b>b.</b> 1 208 + 93,74 + 5,6</div><div><b>c.</b> 0,875 + 12,4</div></div></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pose et effectue les additions.</p>
+<div class="poser c3"><div style="min-height:0;background:none"><b>a.</b> 345,8 + 67,25 = <span class="rep">413,05</span></div><div style="min-height:0;background:none"><b>b.</b> 1 208 + 93,74 + 5,6 = <span class="rep">1 307,34</span></div><div style="min-height:0;background:none"><b>c.</b> 0,875 + 12,4 = <span class="rep">13,275</span></div></div>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 2">
+<h2>Exercice 2</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><p>Pose et effectue les soustractions.</p>
+<div class="liste c3"><div><b>a.</b> 92,4 − 37,85</div><div><b>b.</b> 500 − 128,6</div><div><b>c.</b> 70,03 − 8,7</div></div></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pose et effectue les soustractions.</p>
+<div class="poser c3"><div style="min-height:0;background:none"><b>a.</b> 92,4 − 37,85 = <span class="rep">54,55</span></div><div style="min-height:0;background:none"><b>b.</b> 500 − 128,6 = <span class="rep">371,4</span></div><div style="min-height:0;background:none"><b>c.</b> 70,03 − 8,7 = <span class="rep">61,33</span></div></div>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 3">
+<h2>Exercice 3</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><p>Pose et effectue les multiplications.</p>
+<div class="liste c4"><div><b>a.</b> 347 × 28</div><div><b>b.</b> 6,4 × 3,7</div><div><b>c.</b> 12,05 × 2,6</div><div><b>d.</b> 0,48 × 15</div></div></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pose et effectue les multiplications.</p>
+<div class="poser c4"><div style="min-height:0;background:none"><b>a.</b> 347 × 28 = <span class="rep">9 716</span></div><div style="min-height:0;background:none"><b>b.</b> 6,4 × 3,7 = <span class="rep">23,68</span></div><div style="min-height:0;background:none"><b>c.</b> 12,05 × 2,6 = <span class="rep">31,33</span></div><div style="min-height:0;background:none"><b>d.</b> 0,48 × 15 = <span class="rep">7,2</span></div></div>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 4">
+<h2>Exercice 4</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><p>Pose et effectue les divisions euclidiennes, puis écris l’égalité dividende = diviseur × quotient + reste.</p>
+<div class="liste c3"><div><b>a.</b> 857 ÷ 6</div><div><b>b.</b> 2 345 ÷ 17</div><div><b>c.</b> 9 060 ÷ 35</div></div></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pose et effectue les divisions euclidiennes, puis écris l’égalité dividende = diviseur × quotient + reste.</p>
+<div class="poser c3"><div style="min-height:0;background:none"><b>a.</b> 857 ÷ 6 :<br/><span class="rep">quotient 142, reste 5<br/>857 = 6 × 142 + 5</span></div><div style="min-height:0;background:none"><b>b.</b> 2 345 ÷ 17 :<br/><span class="rep">quotient 137, reste 16<br/>2 345 = 17 × 137 + 16</span></div><div style="min-height:0;background:none"><b>c.</b> 9 060 ÷ 35 :<br/><span class="rep">quotient 258, reste 30<br/>9 060 = 35 × 258 + 30</span></div></div>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 5">
+<h2>Exercice 5</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><p>Pose et effectue les divisions décimales.</p>
+<div class="liste c4"><div><b>a.</b> 87 ÷ 4</div><div><b>b.</b> 15,6 ÷ 6</div><div><b>c.</b> 46,8 ÷ 8</div><div><b>d.</b> 23 ÷ 8</div></div></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pose et effectue les divisions décimales.</p>
+<div class="poser c4"><div style="min-height:0;background:none"><b>a.</b> 87 ÷ 4 = <span class="rep">21,75</span></div><div style="min-height:0;background:none"><b>b.</b> 15,6 ÷ 6 = <span class="rep">2,6</span></div><div style="min-height:0;background:none"><b>c.</b> 46,8 ÷ 8 = <span class="rep">5,85</span></div><div style="min-height:0;background:none"><b>d.</b> 23 ÷ 8 = <span class="rep">2,875</span></div></div>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 6.">
+<h2>Exercice 6.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Léa achète un livre à 12,85 € et un stylo à 3,40 €. Combien dépense-t-elle ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Léa achète un livre à 12,85 € et un stylo à 3,40 €. Combien dépense-t-elle ?</p>
+<p class="etape">12,85 + 3,40 = 16,25</p>
+<p class="etape">Léa dépense <span class="rep">16,25 €</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 7.">
+<h2>Exercice 7.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Un rouleau contient 25 m de ficelle. On en coupe 7,65 m. Quelle longueur de ficelle reste-t-il sur le rouleau ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Un rouleau contient 25 m de ficelle. On en coupe 7,65 m. Quelle longueur de ficelle reste-t-il sur le rouleau ?</p>
+<p class="etape">25 − 7,65 = 17,35</p>
+<p class="etape">Il reste <span class="rep">17,35 m</span> de ficelle.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 8.">
+<h2>Exercice 8.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>250 élèves partent en sortie. Un car contient 48 places. Combien de cars faut-il réserver ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>250 élèves partent en sortie. Un car contient 48 places. Combien de cars faut-il réserver ?</p>
+<p class="etape">Division euclidienne de 250 par 48 : 250 = 48 × 5 + 10.</p>
+<p class="etape">5 cars ne suffisent pas : il reste 10 élèves sans place.</p>
+<p class="etape">Il faut réserver <span class="rep">6 cars</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 9.">
+<h2>Exercice 9.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Cinq amis se partagent équitablement une addition de 63,50 €. Combien chacun doit-il payer ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Cinq amis se partagent équitablement une addition de 63,50 €. Combien chacun doit-il payer ?</p>
+<p class="etape">63,50 ÷ 5 = 12,70</p>
+<p class="etape">Chacun paie <span class="rep">12,70 €</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 10.">
+<h2>Exercice 10.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Tom achète 4 cahiers à 2,35 € l’un et une trousse à 6,80 €. Il paie avec un billet de 20 €. Combien la caissière lui rend-elle ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Tom achète 4 cahiers à 2,35 € l’un et une trousse à 6,80 €. Il paie avec un billet de 20 €. Combien la caissière lui rend-elle ?</p>
+<p class="etape">Prix des cahiers : 4 × 2,35 = 9,40 €.</p>
+<p class="etape">Prix total : 9,40 + 6,80 = 16,20 €.</p>
+<p class="etape">Monnaie rendue : 20 − 16,20 = 3,80.</p>
+<p class="etape">La caissière lui rend <span class="rep">3,80 €</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 11.">
+<h2>Exercice 11.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Un fermier a ramassé 1 350 œufs. Il les range dans des boîtes de 12.<br/><strong>a.</strong> Combien de boîtes pleines peut-il remplir ? Combien d’œufs reste-t-il ?<br/><strong>b.</strong> Il vend chaque boîte pleine 3,20 €. Combien gagne-t-il s’il vend toutes les boîtes pleines ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Un fermier a ramassé 1 350 œufs. Il les range dans des boîtes de 12.<br/><strong>a.</strong> Combien de boîtes pleines peut-il remplir ? Combien d’œufs reste-t-il ?<br/><strong>b.</strong> Il vend chaque boîte pleine 3,20 €. Combien gagne-t-il s’il vend toutes les boîtes pleines ?</p>
+<p class="etape"><strong>a.</strong> Division euclidienne de 1 350 par 12 : 1 350 = 12 × 112 + 6.</p>
+<p class="etape">Il remplit <span class="rep">112 boîtes</span> et il reste <span class="rep">6 œufs</span>.</p>
+<p class="etape"><strong>b.</strong> 112 × 3,20 = 358,40</p>
+<p class="etape">Il gagne <span class="rep">358,40 €</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 12.">
+<h2>Exercice 12.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Pour une sortie, une classe de 24 élèves paie la location d’un car 540 € et une entrée à 7,50 € par élève.<br/><strong>a.</strong> Quel est le coût total de la sortie ?<br/><strong>b.</strong> Le coût est partagé équitablement entre les élèves. Combien chaque élève doit-il payer ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Pour une sortie, une classe de 24 élèves paie la location d’un car 540 € et une entrée à 7,50 € par élève.<br/><strong>a.</strong> Quel est le coût total de la sortie ?<br/><strong>b.</strong> Le coût est partagé équitablement entre les élèves. Combien chaque élève doit-il payer ?</p>
+<p class="etape"><strong>a.</strong> Prix des entrées : 24 × 7,50 = 180 €.</p>
+<p class="etape">Coût total : 540 + 180 = 720. La sortie coûte <span class="rep">720 €</span>.</p>
+<p class="etape"><strong>b.</strong> 720 ÷ 24 = 30</p>
+<p class="etape">Chaque élève paie <span class="rep">30 €</span>.</p>
+</div>
+</div>
+<div class="slide" data-titre="Exercice 13.">
+<h2>Exercice 13.</h2>
+<div class="enonce"><div class="preambule"><h3>Calculs posés</h3></div><span>Monsieur Martin veut entourer son jardin rectangulaire de 12,5 m de long et 8,4 m de large avec du grillage. Le grillage coûte 4,75 € le mètre.<br/><strong>a.</strong> Quelle longueur de grillage doit-il acheter ?<br/><strong>b.</strong> Combien va-t-il payer ?</span></div>
+<div class="zone-ecriture"></div>
+<div class="correction-box" hidden>
+<div class="correction-titre">Correction</div>
+<p>Monsieur Martin veut entourer son jardin rectangulaire de 12,5 m de long et 8,4 m de large avec du grillage. Le grillage coûte 4,75 € le mètre.<br/><strong>a.</strong> Quelle longueur de grillage doit-il acheter ?<br/><strong>b.</strong> Combien va-t-il payer ?</p>
+<p class="etape"><strong>a.</strong> Périmètre du jardin : 12,5 + 8,4 + 12,5 + 8,4 = 41,8.</p>
+<p class="etape">Il doit acheter <span class="rep">41,8 m</span> de grillage.</p>
+<p class="etape"><strong>b.</strong> 41,8 × 4,75 = 198,55</p>
+<p class="etape">Il va payer <span class="rep">198,55 €</span>.</p>
+</div>
+</div>
+  </div>
+  <div class="controls">
+    <div class="controls-left">
+      <button class="btn-menu" onclick="ouvrirMenu()">☰ Exercices</button>
+      <button id="btnCorr" onclick="basculerCorrection()">✅ Correction</button>
+      <button onclick="agrandirZone()" title="Ajouter de la place pour écrire (touche +)">➕ Place</button>
+      <button onclick="captCapturer()" title="Capturer un exercice d'un manuel en ligne (ou Cmd+V pour coller une capture d'écran)">📸 Capture</button>
+    </div>
+    <div class="progress"><span id="numEx"></span></div>
+    <div class="controls-right">
+      <button id="prevBtn" onclick="changer(-1)">◀ Précédent</button>
+      <button onclick="changer(1)">Suivant ▶</button>
+    </div>
+  </div>
+</div>
+<div id="menuEx" onclick="if(event.target===this)fermerMenu()"><div class="boite"><button onclick="allerA(1)">Exercice 1</button><button onclick="allerA(2)">Exercice 2</button><button onclick="allerA(3)">Exercice 3</button><button onclick="allerA(4)">Exercice 4</button><button onclick="allerA(5)">Exercice 5</button><button onclick="allerA(6)">Exercice 6.</button><button onclick="allerA(7)">Exercice 7.</button><button onclick="allerA(8)">Exercice 8.</button><button onclick="allerA(9)">Exercice 9.</button><button onclick="allerA(10)">Exercice 10.</button><button onclick="allerA(11)">Exercice 11.</button><button onclick="allerA(12)">Exercice 12.</button><button onclick="allerA(13)">Exercice 13.</button><button onclick="fermerMenu()">Fermer</button></div></div>
+<script>
+var slides = document.querySelectorAll('.slide'), cur = 0;
+function afficher(n) {
+  cur = Math.max(0, Math.min(slides.length - 1, n));
+  slides.forEach(function (s, i) { s.classList.toggle('active', i === cur); });
+  document.querySelector('.content').scrollTop = 0;
+  majCorr(); majAide(); ajusterZone();
+  var nbEx = document.querySelectorAll('.slide:not(.capture)').length - 1;
+  document.getElementById('numEx').textContent = !cur ? '' : (slides[cur].dataset.capture ? slides[cur].dataset.titre : 'Exercice ' + cur + ' / ' + nbEx);
+  document.getElementById('prevBtn').disabled = cur === 0;
+}
+// La zone d'écriture remplit la place qui reste sous l'énoncé
+function ajusterZone() {
+  var z = slides[cur].querySelector('.zone-ecriture'); if (!z) return;
+  var c = document.querySelector('.content');
+  var extra = parseInt(z.dataset.extra || '0', 10);
+  z.style.height = Math.floor(Math.max(300, c.clientHeight - (z.getBoundingClientRect().top - c.getBoundingClientRect().top + c.scrollTop) - 40) + extra) + 'px';
+}
+// Bouton « ➕ Place » : allonge la zone blanche et descend dessus
+function agrandirZone() {
+  var z = slides[cur].querySelector('.zone-ecriture'); if (!z) return;
+  var c = document.querySelector('.content'), pas = Math.round(c.clientHeight * 0.6);
+  z.dataset.extra = parseInt(z.dataset.extra || '0', 10) + pas;
+  ajusterZone();
+  c.scrollBy({ top: pas, behavior: 'smooth' });
+}
+window.addEventListener('resize', ajusterZone);
+function changer(d) { afficher(cur + d); }
+function allerA(n) { fermerMenu(); afficher(n); }
+function boiteAide() { return slides[cur].querySelector('.aide-box'); }
+function majAide() {
+  var btn = document.getElementById('btnAide'); if (!btn) return;
+  var b = boiteAide();
+  btn.disabled = !b;
+  btn.classList.toggle('ouvert', !!b && !b.hidden);
+  btn.textContent = (b && !b.hidden) ? '📄 Énoncé normal' : '💡 Coup de pouce';
+}
+function basculerAide() {
+  var b = boiteAide(); if (!b) return;
+  b.hidden = !b.hidden;
+  slides[cur].querySelector('.enonce').style.display = b.hidden ? '' : 'none';
+  majAide(); ajusterZone();
+}
+function boiteCorr() { return slides[cur].querySelector('.correction-box'); }
+function majCorr() {
+  var b = boiteCorr(), btn = document.getElementById('btnCorr');
+  btn.disabled = !b;
+  btn.classList.toggle('ouvert', !!b && !b.hidden);
+  btn.textContent = (b && !b.hidden) ? '🙈 Masquer la correction' : '✅ Correction';
+}
+function basculerCorrection() {
+  var b = boiteCorr(); if (!b) return;
+  b.hidden = !b.hidden; majCorr();
+  if (!b.hidden) b.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function basculerProp() { document.getElementById('propChap').classList.toggle('ouvert'); }
+function ouvrirMenu() { document.getElementById('menuEx').classList.add('ouvert'); }
+function fermerMenu() { document.getElementById('menuEx').classList.remove('ouvert'); }
+document.querySelectorAll('.enonce').forEach(function (el) {
+  el.title = 'Cliquer pour agrandir / réduire';
+  el.addEventListener('click', function () { el.classList.toggle('grand'); setTimeout(ajusterZone, 250); });
+});
+document.addEventListener('keydown', function (e) {
+  if (e.ctrlKey || e.metaKey || e.altKey) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') { e.preventDefault(); changer(1); }
+  else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); changer(-1); }
+  else if (e.key === 'c' || e.key === 'C') basculerCorrection();
+  else if (e.key === 'm' || e.key === 'M') ouvrirMenu();
+  else if (e.key === '+' || e.key === '=') agrandirZone();
+  else if ((e.key === 'a' || e.key === 'A') && document.getElementById('btnAide')) basculerAide();
+  else if ((e.key === 'r' || e.key === 'R') && document.getElementById('propChap')) basculerProp();
+  else if (e.key === 'Escape') { fermerMenu(); var pc = document.getElementById('propChap'); if (pc) pc.classList.remove('ouvert'); }
+});
+/* ===== Captures d'exercices (manuels en ligne) =====
+   - Cmd+V (ou Ctrl+V) : colle une capture d'écran (Cmd+Ctrl+Maj+4 sur Mac) → nouvelle diapo.
+   - Bouton « 📸 Capture » : choisir l'onglet/la fenêtre du manuel, puis recadrer l'exercice.
+   - Les captures sont enregistrées sur cet ordinateur (IndexedDB) et retrouvées à la réouverture. */
+var CAPT_CLE = 'captures:' + location.pathname, captures = [], captDB = null;
+function captOuvrirDB(fn) {
+  try {
+    var r = indexedDB.open('presentations-captures', 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore('pages'); };
+    r.onsuccess = function () { captDB = r.result; fn(); };
+    r.onerror = function () { fn(); };
+  } catch (e) { fn(); }
+}
+function captEnregistrer() {
+  if (!captDB) return;
+  try { captDB.transaction('pages', 'readwrite').objectStore('pages').put(captures, CAPT_CLE); } catch (e) {}
+}
+function captCharger(fn) {
+  if (!captDB) return fn([]);
+  try {
+    var r = captDB.transaction('pages').objectStore('pages').get(CAPT_CLE);
+    r.onsuccess = function () { fn(r.result || []); };
+    r.onerror = function () { fn([]); };
+  } catch (e) { fn([]); }
+}
+function captMessage(t, action, fn) {
+  var m = document.getElementById('captMsg');
+  m.textContent = t;
+  if (action) {
+    var b = document.createElement('button'); b.textContent = action;
+    b.onclick = function () { m.classList.remove('vu'); fn(); };
+    m.appendChild(b);
+  }
+  m.classList.add('vu');
+  clearTimeout(m._t); m._t = setTimeout(function () { m.classList.remove('vu'); }, action ? 7000 : 4000);
+}
+function captCourante() {
+  var id = slides[cur] && slides[cur].dataset.capture;
+  return id ? captures.filter(function (c) { return c.id === id; })[0] : null;
+}
+function captImg(src) { var i = document.createElement('img'); i.className = 'capture-img'; i.alt = 'Capture'; i.src = src; return i; }
+// ajoute un morceau sous une capture existante (exercice trop long pour un seul écran)
+function captSuite(c, src) {
+  c.srcs.push(src); captEnregistrer();
+  var s = document.querySelector('.slide[data-capture="' + c.id + '"]');
+  s.querySelector('.enonce').appendChild(captImg(src));
+  setTimeout(ajusterZone, 100);
+  captMessage('✔ Ajouté à la suite de ' + c.titre + ' (' + c.srcs.length + ' morceaux)', '↩ En faire une capture séparée', function () {
+    c.srcs.pop(); captEnregistrer();
+    var en = s.querySelector('.enonce'); en.removeChild(en.lastElementChild);
+    captAjouter(src);
+  });
+}
+function rafraichirSlides() { slides = document.querySelectorAll('.slide'); }
+function captDiapo(c) {
+  var s = document.createElement('div');
+  s.className = 'slide capture';
+  s.dataset.titre = c.titre; s.dataset.capture = c.id;
+  s.innerHTML = '<h2>' + c.titre + ' <button class="capt-suppr" title="Supprimer cette capture">🗑 Supprimer</button></h2>' +
+    '<div class="enonce"></div><div class="zone-ecriture"></div>';
+  var en = s.querySelector('.enonce');
+  c.srcs.forEach(function (src) { en.appendChild(captImg(src)); });
+  en.title = 'Cliquer pour agrandir / réduire';
+  en.addEventListener('click', function () { en.classList.toggle('grand'); setTimeout(ajusterZone, 250); });
+  s.querySelector('.capt-suppr').addEventListener('click', function (e) { e.stopPropagation(); captSupprimer(c.id); });
+  document.querySelector('.content').appendChild(s);
+  ['.liste-ex', '#menuEx .boite'].forEach(function (sel) {
+    var zone = document.querySelector(sel); if (!zone) return;
+    var b = document.createElement('button');
+    b.className = 'btn-capture'; b.dataset.capture = c.id; b.textContent = '📸 ' + c.titre;
+    b.addEventListener('click', function () { allerA(Array.prototype.indexOf.call(slides, s)); });
+    var fermer = sel === '#menuEx .boite' ? zone.lastElementChild : null;
+    zone.insertBefore(b, fermer);
+  });
+  rafraichirSlides();
+  return s;
+}
+function captAjouter(src) {
+  var n = 1;
+  captures.forEach(function (c) { var k = parseInt(c.titre.replace(/\D/g, ''), 10); if (k >= n) n = k + 1; });
+  var c = { id: String(Date.now()), titre: 'Capture ' + n, srcs: [src] };
+  captures.push(c); captEnregistrer();
+  var s = captDiapo(c);
+  afficher(Array.prototype.indexOf.call(slides, s));
+  captMessage('✔ ' + c.titre + ' ajoutée et enregistrée sur cet ordinateur');
+}
+function captSupprimer(id) {
+  captures = captures.filter(function (c) { return c.id !== id; });
+  captEnregistrer();
+  document.querySelectorAll('[data-capture="' + id + '"]').forEach(function (el) { el.remove(); });
+  rafraichirSlides();
+  afficher(Math.min(cur, slides.length - 1));
+}
+// réduit les très grandes images (place mémoire), garde le PNG pour la netteté du texte
+function captDepuisImage(img, rect) {
+  var r = rect || { x: 0, y: 0, w: img.naturalWidth || img.width, h: img.naturalHeight || img.height };
+  var k = Math.min(1, 2000 / r.w), cv = document.createElement('canvas');
+  cv.width = Math.round(r.w * k); cv.height = Math.round(r.h * k);
+  cv.getContext('2d').drawImage(img, r.x, r.y, r.w, r.h, 0, 0, cv.width, cv.height);
+  return cv.toDataURL('image/png');
+}
+// coller une capture
+document.addEventListener('paste', function (e) {
+  var t = e.target && e.target.tagName;
+  if (t === 'INPUT' || t === 'TEXTAREA') return;
+  var items = (e.clipboardData || {}).items || [];
+  for (var i = 0; i < items.length; i++) {
+    if (items[i].type.indexOf('image') === 0) {
+      e.preventDefault();
+      var img = new Image(), url = URL.createObjectURL(items[i].getAsFile());
+      img.onload = function () {
+        var src = captDepuisImage(img), c = captCourante();
+        if (c) captSuite(c, src); else captAjouter(src);
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+      return;
+    }
+  }
+});
+// bouton « 📸 Capture » : capture d'un onglet / d'une fenêtre puis recadrage
+function captCapturer() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
+    captMessage('Capture impossible ici : fais Cmd+Ctrl+Maj+4 puis Cmd+V dans la présentation');
+    return;
+  }
+  navigator.mediaDevices.getDisplayMedia({ video: true, audio: false }).then(function (flux) {
+    var v = document.createElement('video');
+    v.srcObject = flux; v.muted = true;
+    v.onloadedmetadata = function () {
+      v.play().then(function () {
+        setTimeout(function () {
+          var cv = document.createElement('canvas');
+          cv.width = v.videoWidth; cv.height = v.videoHeight;
+          cv.getContext('2d').drawImage(v, 0, 0);
+          flux.getTracks().forEach(function (tr) { tr.stop(); });
+          captRecadrer(cv.toDataURL('image/png'));
+        }, 350);
+      });
+    };
+  }).catch(function () { captMessage('Capture annulée'); });
+}
+function captRecadrer(src) {
+  // Recadrage : l'image est ajustée en JS à la place réellement disponible (rien n'est coupé),
+  // on trace un rectangle (souris, doigt ou stylet), puis on peut l'ajuster par ses 4 coins
+  // ou le redessiner. La zone hors sélection est assombrie.
+  var ov = document.getElementById('captRecadre'), zone = ov.querySelector('.zone'), img = zone.querySelector('img');
+  var sel = zone.querySelector('.sel'), barre = ov.querySelector('.barre');
+  var r = null, mode = null, depart = null, coin = null;
+  img.onload = function () {
+    ov.classList.add('ouvert');
+    var W = window.innerWidth - 30, H = window.innerHeight - barre.offsetHeight - 30;
+    var k = Math.min(W / img.naturalWidth, H / img.naturalHeight, 1.5);
+    zone.style.width = Math.round(img.naturalWidth * k) + 'px';
+    zone.style.height = Math.round(img.naturalHeight * k) + 'px';
+    r = null; majSel();
+  };
+  img.src = src;
+  function pt(e) {
+    var b = zone.getBoundingClientRect();
+    return [Math.max(0, Math.min(b.width, e.clientX - b.left)), Math.max(0, Math.min(b.height, e.clientY - b.top))];
+  }
+  function majSel() {
+    if (!r || r.w < 4 || r.h < 4) { sel.style.display = 'none'; ov.querySelector('.ok').textContent = '✔ Nouvelle capture (toute l’image)'; return; }
+    sel.style.display = 'block';
+    sel.style.left = r.x + 'px'; sel.style.top = r.y + 'px'; sel.style.width = r.w + 'px'; sel.style.height = r.h + 'px';
+    ov.querySelector('.ok').textContent = '✔ Nouvelle capture (sélection)';
+  }
+  zone.onpointerdown = function (e) {
+    e.preventDefault(); zone.setPointerCapture(e.pointerId);
+    var p = pt(e);
+    coin = e.target.dataset ? e.target.dataset.coin : null;
+    if (coin && r) { mode = 'coin'; }
+    else if (r && e.target === sel) { mode = 'deplacer'; depart = { p: p, x: r.x, y: r.y }; }
+    else { mode = 'tracer'; depart = p; r = { x: p[0], y: p[1], w: 0, h: 0 }; }
+    majSel();
+  };
+  zone.onpointermove = function (e) {
+    if (!mode) return;
+    var p = pt(e), b = zone.getBoundingClientRect();
+    if (mode === 'tracer') {
+      r = { x: Math.min(depart[0], p[0]), y: Math.min(depart[1], p[1]), w: Math.abs(p[0] - depart[0]), h: Math.abs(p[1] - depart[1]) };
+    } else if (mode === 'deplacer') {
+      r.x = Math.max(0, Math.min(b.width - r.w, depart.x + p[0] - depart.p[0]));
+      r.y = Math.max(0, Math.min(b.height - r.h, depart.y + p[1] - depart.p[1]));
+    } else if (mode === 'coin') {
+      var x1 = r.x, y1 = r.y, x2 = r.x + r.w, y2 = r.y + r.h;
+      if (coin.indexOf('g') >= 0) x1 = p[0]; else x2 = p[0];
+      if (coin.indexOf('h') >= 0) y1 = p[1]; else y2 = p[1];
+      r = { x: Math.min(x1, x2), y: Math.min(y1, y2), w: Math.abs(x2 - x1), h: Math.abs(y2 - y1) };
+      if (x2 < x1) coin = coin.indexOf('g') >= 0 ? coin.replace('g', 'd') : coin.replace('d', 'g');
+      if (y2 < y1) coin = coin.indexOf('h') >= 0 ? coin.replace('h', 'b') : coin.replace('b', 'h');
+    }
+    majSel();
+  };
+  zone.onpointerup = zone.onpointercancel = function () { mode = null; };
+  function decoupe() {
+    var k = img.naturalWidth / zone.getBoundingClientRect().width;
+    var z = (r && r.w > 10 && r.h > 10) ? { x: r.x * k, y: r.y * k, w: r.w * k, h: r.h * k } : null;
+    ov.classList.remove('ouvert');
+    return captDepuisImage(img, z);
+  }
+  var cc = captCourante(), bs = ov.querySelector('.suite');
+  bs.style.display = cc ? '' : 'none';
+  if (cc) bs.textContent = '➕ À la suite de ' + cc.titre;
+  bs.onclick = function () { captSuite(cc, decoupe()); };
+  ov.querySelector('.ok').onclick = function () { captAjouter(decoupe()); };
+  ov.querySelector('.annuler').onclick = function () { ov.classList.remove('ouvert'); };
+}
+captOuvrirDB(function () {
+  captCharger(function (liste) {
+    captures = liste;
+    captures.forEach(function (c) { if (!c.srcs) { c.srcs = [c.src]; delete c.src; } });
+    captures.forEach(captDiapo);
+  });
+});
+afficher(0);
+</script>
+<div id="captMsg"></div>
+<div id="captRecadre"><div class="barre">Trace un rectangle autour de l'exercice (ajuste-le par ses coins ou déplace-le)
+  <button class="ok">✔ Nouvelle capture (toute l’image)</button><button class="suite"></button><button class="annuler">✖ Annuler</button></div>
+  <div class="zone"><img alt=""><div class="sel"><i data-coin="hg"></i><i data-coin="hd"></i><i data-coin="bg"></i><i data-coin="bd"></i></div></div></div>
+<script src="../../../stylo.js"></script>
+</body>
+</html>
