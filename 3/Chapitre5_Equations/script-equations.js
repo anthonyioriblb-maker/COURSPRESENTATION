@@ -4,18 +4,16 @@ let currentStepIndex = 0;
 let slides = null;
 let totalSlides = 0;
 
-// Titres correspondant aux 10 slides du HTML
+// Titres correspondant aux 8 slides du HTML
 const slideTitles = [
     "Chapitre 5 : Équations",                              // Slide 1
     "I. Définitions",                                      // Slide 2
     "II. Équation du premier degré — 1) Conservation",     // Slide 3
-    "II. Équation du premier degré — Règle 2",             // Slide 4
-    "II. Équation du premier degré — 2) Vérification",     // Slide 5
-    "II. Équation du premier degré — 3) Résolution",       // Slide 6
-    "II. Équation du premier degré — Résolution détaillée",// Slide 7
-    "II. Équation du premier degré — 4) Mise en équation", // Slide 8
-    "III. Équation produit nul",                           // Slide 9
-    "IV. Équation x² = a"                                  // Slide 10
+    "II. Équation du premier degré — 2) Vérification",     // Slide 4
+    "II. Équation du premier degré — 3) Résolution",       // Slide 5
+    "II. Équation du premier degré — 4) Mise en équation", // Slide 6
+    "III. Équation produit nul",                           // Slide 7
+    "IV. Équation x² = a"                                  // Slide 8
 ];
 
 // Initialisation - attendre que le DOM soit chargé
