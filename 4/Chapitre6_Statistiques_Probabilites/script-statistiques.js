@@ -5,41 +5,11 @@ let slides;
 let totalSlides;
 
 const slideTitles = [
-    "Chapitre 6 : Statistiques et probabilité",    // Slide 1
-    "I. Définitions",                               // Slide 2
-    "Exemple",                                      // Slide 3
-    "Tableau avec effectifs",                       // Slide 4
-    "1) Calculer la moyenne, la médiane et l'étendue", // Slide 5
-    "Calculs",                                      // Slide 6
-    "2) Interpréter ces résultats",                 // Slide 7
-    "3) Compléter la ligne des fréquences",         // Slide 8
-    "Tableau complet avec fréquences",              // Slide 9
-    "II. Utiliser un tableur",                      // Slide 10
-    "Exemple 1",                                    // Slide 11
-    "Remarques fondamentales",                      // Slide 12
-    "Exemple 2",                                    // Slide 13
-    "Image",                                        // Slide 14
-    "Exemple 2 (suite)",                            // Slide 15
-    "Image",                                        // Slide 16
-    "Exemple 3",                                    // Slide 17
-    "Image",                                        // Slide 18
-    "Exemple 4",                                    // Slide 19
-    "Image",                                        // Slide 20
-    "III. Probabilité",                             // Slide 21
-    "Exemple",                                      // Slide 22
-    "Définition issue",                             // Slide 23
-    "Définition probabilité",                       // Slide 24
-    "Exemple",                                      // Slide 25
-    "Événements impossible et certain",             // Slide 26
-    "Propriété équiprobabilité",                    // Slide 27
-    "Exemple",                                      // Slide 28
-    "Calculer la probabilité",                      // Slide 29
-    "IV. Lien entre probabilité et fréquence",      // Slide 30
-    "Exemple",                                      // Slide 31
-    "30 répétitions",                               // Slide 32
-    "122 800 répétitions",                          // Slide 33
-    "393 511 répétitions",                          // Slide 34
-    "Conclusion"                                    // Slide 35
+    "Chapitre 6 : Statistiques et probabilités",
+    "I. Définitions",
+    "II. Utiliser un tableur",
+    "III. Probabilités",
+    "IV. Lien entre probabilité et fréquence"
 ];
 
 // Attendre que le DOM soit chargé
@@ -114,6 +84,14 @@ function updateSlide() {
         }
     });
 
+    // Ligne des fréquences : chaque case se remplit au clic
+    slides[currentSlideIndex].querySelectorAll('.fq-trigger').forEach(t => {
+        const on = t.classList.contains('visible');
+        slides[currentSlideIndex].querySelectorAll('.fq[data-fq="' + t.dataset.fq + '"]').forEach(el => {
+            el.style.visibility = on ? 'visible' : 'hidden';
+        });
+    });
+
     document.getElementById('currentSlide').textContent = currentSlideIndex + 1;
     const prevBtn = document.getElementById('prevBtn');
     if (prevBtn) {
@@ -138,7 +116,11 @@ function updateSlide() {
         setTimeout(() => {
             const visibleSteps = slides[currentSlideIndex].querySelectorAll('.step.visible');
             if (visibleSteps.length > 0) {
-                const lastVisibleStep = visibleSteps[visibleSteps.length - 1];
+                let lastVisibleStep = visibleSteps[visibleSteps.length - 1];
+                if (lastVisibleStep.classList.contains('fq-trigger')) {
+                    const cell = slides[currentSlideIndex].querySelector('.fq[data-fq="' + lastVisibleStep.dataset.fq + '"]');
+                    if (cell) lastVisibleStep = cell.closest('table');
+                }
                 lastVisibleStep.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'nearest' });
             }
         }, 650);
