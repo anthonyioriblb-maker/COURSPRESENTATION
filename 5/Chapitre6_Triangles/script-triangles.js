@@ -50,7 +50,7 @@ function updateSlide() {
         if (index === currentSlideIndex) slide.classList.add('active');
     });
 
-    const steps      = slides[currentSlideIndex].querySelectorAll('.step');
+    const steps      = slides[currentSlideIndex].querySelectorAll('.step, .step-inline');
     const totalSteps = steps.length;
 
     steps.forEach((step, index) => {
@@ -84,7 +84,7 @@ function updateSlide() {
 /* ── Navigation ── */
 function changeSlide(direction) {
     const currentSlide = slides[currentSlideIndex];
-    const steps        = currentSlide.querySelectorAll('.step');
+    const steps        = currentSlide.querySelectorAll('.step, .step-inline');
     const totalSteps   = steps.length;
 
     if (direction === 1) {
@@ -102,7 +102,7 @@ function changeSlide(direction) {
             updateSlide();
         } else if (currentSlideIndex > 0) {
             currentSlideIndex--;
-            const prevSteps = slides[currentSlideIndex].querySelectorAll('.step');
+            const prevSteps = slides[currentSlideIndex].querySelectorAll('.step, .step-inline');
             currentStepIndex = prevSteps.length;
             updateSlide();
         }
