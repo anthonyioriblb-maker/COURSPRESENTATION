@@ -1,9 +1,9 @@
 # Instructions consolidées — MathsIORI & COURSPRESENTATION
 
 > **Fichier maître.** Ce fichier existe à l'identique à trois endroits pour être sûr d'être lu quel que soit le dossier de travail :
-> - `C:\Users\antho\Documents\GitHub\CLAUDE.md` (racine)
-> - `C:\Users\antho\Documents\GitHub\MathsIORI\CLAUDE.md`
-> - `C:\Users\antho\Documents\GitHub\COURSPRESENTATION\CLAUDE.md`
+> - `~/Documents/GitHub/CLAUDE.md` (racine)
+> - `~/Documents/GitHub/MathsIORI/CLAUDE.md`
+> - `~/Documents/GitHub/COURSPRESENTATION/CLAUDE.md`
 >
 > **En cas de modification** (nouvelle règle, erreur corrigée) : mettre à jour les **trois copies**, pas une seule.
 
@@ -290,6 +290,7 @@ Exemple : `Archives/MathsIORI/6°/chapitre10 - Les angles/cours_2026-05-06_14h32
 → Nom de sortie : `Chapitre_<N>_<niveau>_images_a_coller.pdf`, dans `MathsIORI/<niveau>°/Cours PDF/Chapitre <N> - <Nom>/A distribuer/`.
 → **Dossier `Cours PDF`** (oct. 2026) : `<niveau>°/Cours PDF/Chapitre <N> - <Nom>/` avec les sous-dossiers `Cours/`, `Activite/`, `Exercices/`, `A distribuer/`. Les PDF/DOCX imprimables à distribuer vont dans `A distribuer/`. **Plus de dossier `a distribuer/` dans les chapitres** (déc. 2026, supprimés) : chaque HTML va dans le sous-dossier standard du chapitre (`exercices/`, `activite/`, `evaluation/`, `animations/`, `quiz/`, `images/`), jamais à la racine du chapitre ni dans un dossier `devoirs/`. Les versions imprimables d'un cours (cours à trous, version élève) vont dans `Cours PDF/Chapitre <N> - <Nom>/Cours/`.
 → **PDF toujours à jour** (oct. 2026) : dès qu'un HTML est modifié (cours, exercices, activité, fiche…), régénérer aussi le(s) PDF correspondant(s) dans `<niveau>°/Cours PDF/Chapitre <N> - <Nom>/` (Cours/, Exercices/, Activite/, A distribuer/), sans attendre qu'on le demande. Cours : impression Chromium de `cours.html` via le bouton « Imprimer » d'`impression.js` (animations terminées et réduites), servi en http (pas file://). Si le cours change, refaire aussi la fiche « images à coller ». Un PDF ouvert sur le PC est verrouillé : demander de le fermer.
+→ **Marges des PDF générés** (oct. 2026) : `page.pdf()` de Playwright met des marges à 0 par défaut si la page n'a pas de `@page { margin }` (cas de tous les `cours.html`) → texte coupé à l'impression. Toujours passer `margin={'top':'14mm','bottom':'14mm','left':'10mm','right':'10mm'}`. Pour les fiches/exercices avec leur propre `@page`, utiliser `@page { margin: 14mm 10mm; }` (10 mm en haut/bas est trop juste à l'impression).
 → **Bouton « 🖨️ Imprimer » obligatoire** (oct. 2026) : tout devoir, évaluation, interrogation ou test (sujet ET correction, `<niveau>°/Devoir/` et `chapitreXX/evaluation/`) doit avoir en haut de page `<div class="toolbar"><button onclick="window.print()">🖨️ Imprimer</button></div>`, masqué à l'impression (`@media print{ .toolbar{ display:none; } }`). L'ajouter dès la création, sans attendre qu'on le demande (oubli constaté sur le devoir 4e Calculs/Pythagore et 12 évaluations).
 → **Lettres en italique mathématique en calcul littéral** (oct. 2026, règle permanente — l'appliquer à tout nouveau contenu sans attendre qu'on le demande) : dans les exercices, devoirs, évaluations et automatismes, toute lettre désignant une variable, une inconnue ou une fonction (𝑥, 𝑦, 𝑎, 𝑏, 𝑛, 𝑡, ℎ, 𝑓, 𝑔, 𝑘…) s'écrit avec les caractères mathématiques Unicode italiques (minuscules U+1D44E à U+1D467, sauf h = ℎ U+210E), jamais en lettre simple (le x simple ressemble au signe ×). Ex. : 3𝑥 + 2𝑦, 𝑓(𝑥) = 5𝑥 − 3, « Soit 𝑓 la fonction… », « image de 5 par 𝑔 ». Ne pas les entourer de `<i>`/`<em>`/`.math` (double inclinaison). Restent droits : le signe ×, les unités (m, cm, km/h, s), les étiquettes de question (a), b.), « 3e », les noms d'expressions/points en majuscules (A = …). Automatismes 6e : « x » y est le signe de multiplication, ne pas convertir. Fichiers MathJax : ne rien changer. PDF générés sous Linux : forcer 'Latin Modern Math' sur ces caractères (sinon rendu sans-serif).
 → **Développements : appliquer directement la règle des signes** (oct. 2026) : dans les corrections de calcul littéral, ne jamais écrire −(−4) × 𝑎 ou + (−2) × 6 ; écrire directement + 4 × 𝑎, − 2 × 6. Ex. : −4(3 − 𝑎) = −4 × 3 + 4 × 𝑎 = −12 + 4𝑎.
@@ -573,8 +574,20 @@ Classes de boîtes définies dans `COURSPRESENTATION/styles.css` (`font-size: 2.
 - Modifier la numérotation des sections par rapport au cours.
 - Oublier d'archiver avant modification.
 
+- Angles : `.angle` = chapeau fin en deux traits (::before et ::after, rotate ±11°), défini dans styles.css (MathsIORI et COURSPRESENTATION) et recopié en ligne dans les pages autonomes. Ne plus utiliser le « ^ » agrandi.
 - Regénération automatique : un hook `post-commit` dans `MathsIORI/.git/hooks/` relance `outils/generer_tous_exercices.py` à chaque commit de MathsIORI touchant des exercices, une page classe-*.html ou styles.css (log : /tmp/generer_exercices.log).
 
+## ✅ Checklist avant de livrer une page imprimable (exercices, correction, activité, évaluation, fiche à distribuer) — nov. 2026
+À relire à CHAQUE nouvelle page, avant de générer le PDF :
+1. `<script src="../../../impression.js"></script>` juste avant `</body>` (bouton « Imprimer » + lien « ← Retour » masqué à l'impression).
+2. PDF : vérifier avec `pdftotext` que « Retour au » n'apparaît pas en haut de la page 1.
+3. Figures géométriques : un point d'intersection n'est PAS marqué ; tout autre point est marqué d'une croix (×), jamais d'un rond.
+4. Démonstrations « en deux étapes » : vérifier qu'il n'existe pas de chemin direct en une étape (ex. angle donné et angle cherché correspondants ou alternes-internes).
+5. Pythagore : figure à main levée dans les corrections, jamais l'étiquette « figure à main levée » côté élève.
+6. Angles : `<span class="angle">ABC</span>` (chapeau fin défini dans styles.css), pas de « ^ » agrandi.
+7. Après modification : PDF dans `Cours PDF/…`, puis `python3 outils/generer_tous_exercices.py` dans COURSPRESENTATION si la fiche est en ligne.
+8. **Différenciation (règle permanente, nov. 2026)** : pour chaque nouvelle fiche d'exercices, penser aux élèves en difficulté et PROPOSER systématiquement une version « coup de pouce » `<Nom>_Aide.html` (mêmes numéros d'exercices, même titre, figures colorées : droites/éléments clés en couleur, éléments à comparer de la même couleur, rédaction à trous sur le modèle du cours, démonstrations découpées en « Étape 1 / Étape 2 »), imprimée en cartes à découper (1 jeu par classe) ; elle donne automatiquement le bouton « 💡 Coup de pouce » dans COURSPRESENTATION. Proposer aussi le `proprietes.html` du chapitre (bouton « 📘 Propriétés »).
+- Vocabulaire (6e et suivants) : dans les programmes de construction, écrire « Place un point A appartenant au segment [CD] / à la droite (d) » et jamais « sur le segment / sur la droite ».
 - Bouton « 📘 Propriétés » (touche R) dans les présentations d'exercices : ajouté automatiquement par le générateur si le dossier du chapitre contient `proprietes.html` (fragment HTML : <h2> + <p>). Exemple : `5/Chapitre4_Angles_Parallelisme/proprietes.html`. Fichier côté COURSPRESENTATION uniquement (pas visible des élèves).
 - Règle (nov. 2026) : quand une feuille d'exercices s'appuie sur des propriétés/définitions du cours, PROPOSER à Anthony de créer le proprietes.html du chapitre (sans attendre qu'il le demande).
 - Bouton « 💡 Coup de pouce » (touche A) : ajouté automatiquement si un fichier <sujet>_Aide.html existe à côté du sujet dans MathsIORI (mêmes numéros d'exercices) ; il remplace l'énoncé par l'énoncé guidé (trames, figures colorées).
