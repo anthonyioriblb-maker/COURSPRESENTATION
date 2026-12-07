@@ -122,6 +122,14 @@ function updateSlide() {
         }
     });
 
+    // Soulignement rouge de ce qu'on calcule ensuite (une étape après le texte)
+    currentSlide.querySelectorAll('.ul-trigger').forEach(t => {
+        const active = t.classList.contains('visible');
+        currentSlide.querySelectorAll('.' + t.dataset.target).forEach(el => {
+            el.style.textDecorationColor = active ? 'red' : 'transparent';
+        });
+    });
+
     const currentSlideElement = document.getElementById('currentSlide');
     if (currentSlideElement) {
         currentSlideElement.textContent = currentSlideIndex + 1;
