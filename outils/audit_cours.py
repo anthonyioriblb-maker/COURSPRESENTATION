@@ -90,16 +90,20 @@ def audit_presentation(fichier, soup_cours=None):
     html = open(fichier, encoding='utf-8').read()
     soup = BeautifulSoup(html, 'html.parser')
     slides = soup.select('div.content > div.slide')
-    # Une slide par partie
+    # Une slide par titre (règle n°2) : chaque h2 / h3 démarre une slide, sauf le premier
+    # sous-titre qui suit immédiatement son h2 sans contenu intercalaire (il partage la slide).
     if soup_cours is not None:
-        nb_h2 = len(soup_cours.find_all('h2'))
-        if len(slides) != nb_h2 + 1:
-            signaler(fichier, f"{len(slides)} slides pour {nb_h2} parties dans le cours (attendu : titre + une slide par partie)")
+        titres = soup_cours.find_all(['h2', 'h3'])
+        partages = sum(1 for t in titres if t.name == 'h3'
+                       and (t.find_previous_sibling() is not None and t.find_previous_sibling().name == 'h2'))
+        attendu = 1 + len(titres) - partages
+        if len(slides) != attendu:
+            signaler(fichier, f"{len(slides)} slides au lieu de {attendu} (titre + une slide par titre h2/h3 du cours, règle n°2)")
     for i, sl in enumerate(slides[1:], start=2):
         h2 = sl.find('h2')
-        if h2 is None:
-            signaler(fichier, f"Slide {i} sans titre h2 (slide de « suite » ou « fin » ?)", texte(sl))
-        elif not re.match(r'^\s*[IVX]+\.', texte(h2)):
+        if h2 is None and sl.find('h3') is None:
+            signaler(fichier, f"Slide {i} sans titre h2/h3 (slide de « suite » ou « fin » ?)", texte(sl))
+        elif h2 is not None and not re.match(r'^\s*[IVX]+\.', texte(h2)):
             signaler(fichier, f"Slide {i} : numéro romain absent du h2", texte(h2))
     # slideTitles
     js = os.path.join(os.path.dirname(fichier), (soup.find('script', src=re.compile(r'^script-')) or {}).get('src', ''))

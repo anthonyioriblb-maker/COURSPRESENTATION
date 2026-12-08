@@ -11,10 +11,18 @@ const slideTitles = [
     "Chapitre 6 : Les triangles",
     "I. Somme des angles d'un triangle",
     "II. Inégalité triangulaire",
-    "III. Protocole de construction d'un triangle",
+    "III. 1) Construction connaissant les trois côtés",
+    "III. 2) Construction connaissant un angle et les deux côtés adjacents",
+    "III. 3) Construction connaissant deux angles et le côté compris",
     "IV. La médiatrice d'un segment",
+    "IV. 1) Méthode avec l'équerre et la règle",
+    "IV. 2) Propriétés",
+    "IV. 3) Méthode avec le compas",
+    "IV. 4) Cercle circonscrit",
     "V. Les hauteurs d'un triangle",
-    "VI. Cas particuliers de triangles"
+    "VI. 1) Triangle isocèle",
+    "VI. 2) Triangle équilatéral",
+    "VI. 3) Triangle rectangle"
 ];
 
 document.getElementById('totalSlides').textContent = totalSlides;
