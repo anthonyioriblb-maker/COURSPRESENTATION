@@ -25,7 +25,7 @@
 (function () {
     'use strict';
 
-    var bar, btnPrev, btnNext, btnReset;
+    var bar, btnPrev, btnNext, btnReset, btnLoop;
     var activeFrame = null;
     var pollTimer = null;
 
@@ -35,16 +35,19 @@
         bar.innerHTML =
             '<button id="floatAnimPrev" type="button" disabled>◀ Préc.</button>' +
             '<button id="floatAnimNext" type="button">Suiv. ▶</button>' +
-            '<button id="floatAnimReset" type="button">🔄 Reprendre</button>';
+            '<button id="floatAnimReset" type="button">🔄 Reprendre</button>' +
+            '<button id="floatAnimLoop" type="button">🔁 Boucle</button>';
         document.body.appendChild(bar);
 
         btnPrev = document.getElementById('floatAnimPrev');
         btnNext = document.getElementById('floatAnimNext');
         btnReset = document.getElementById('floatAnimReset');
+        btnLoop = document.getElementById('floatAnimLoop');
 
         btnPrev.addEventListener('click', function () { sendCmd('prev'); });
         btnNext.addEventListener('click', function () { sendCmd('next'); });
         btnReset.addEventListener('click', function () { sendCmd('reset'); });
+        btnLoop.addEventListener('click', function () { sendCmd('loop'); });
     }
 
     function sendCmd(cmd) {
@@ -93,6 +96,14 @@
             }
         }
     }
+
+    // État du bouton boucle (envoyé par boucle.js dans l'animation)
+    window.addEventListener('message', function (e) {
+        if (!e.data || e.data.type !== 'boucleState' || !btnLoop) return;
+        if (!activeFrame || e.source !== activeFrame.contentWindow) return;
+        btnLoop.textContent = e.data.actif ? '⏹ Arrêter' : '🔁 Boucle';
+        btnLoop.classList.toggle('actif', !!e.data.actif);
+    });
 
     window.addEventListener('message', function (e) {
         if (!e.data || e.data.type !== 'symAnimState') return;
