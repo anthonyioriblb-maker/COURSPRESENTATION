@@ -12,7 +12,7 @@ const slideTitles = [
     "II. 2) Nature des angles",                                   // Slide 4
     "II. 3) Tracer un angle de mesure donnée",                    // Slide 5
     "III. Angles adjacents",                                      // Slide 6
-    "IV. Angles supplémentaires",                                 // Slide 7
+    "IV. Angles supplémentaires et complémentaires",                                 // Slide 7
     "V. Angles opposés par le sommet",                            // Slide 8
     "VI. La bissectrice — 1) Définition",                         // Slide 9
     "VI. 2) Tracer la bissectrice au rapporteur",                 // Slide 10
